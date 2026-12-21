@@ -33,7 +33,7 @@ Add these to your Minecraft launcher's JVM arguments (`-Dname=value`). None is r
 
 | Property | Default | Effect |
 |---|---|---|
-| `-Dhopline.transports=<list>` | Unset *(all known: `lan`, `tailscale`, `upnp`, `p2p`)* | Comma-separated list of transport types a **joining guest** is allowed to try (for example, `upnp,p2p`). |
+| `-Dhopline.transports=<list>` | Unset *(all known: `lan`, `tailscale`, `upnp`, `p2p`, plus add-on types)* | Comma-separated list of transport types a **joining guest** is allowed to try (for example, `upnp,p2p`). Add-on route types registered via the Transport API are allowed too; guests keep a transport type from an invite only if it is built in or registered by an installed add-on. |
 | `-Dhopline.host.transports=<list>` | Unset *(all discovered)* | Comma-separated list of non-P2P transport types a **host** publishes (`lan`, `tailscale`, `upnp`). |
 | `-Dhopline.ntfy.base=<url>` | `https://ntfy.sh` | Custom `ntfy` server base URL used for encrypted P2P signaling. Set to an empty value to disable `ntfy` signaling. |
 | `-Dhopline.relays=<urls\|off>` | Unset *(4 n0 public relays + 2 Heroku relays)* | Comma-separated list of `iroh-relay` URLs to use instead of the built-in relays, or `off` to disable relays completely. |
@@ -46,6 +46,12 @@ Add these to your Minecraft launcher's JVM arguments (`-Dname=value`). None is r
 ### Legacy property aliases
 
 The older PermaLAN 1.2.x names `-Dpermalan.transports`, `-Dpermalan.host.transports`, and `-Dpermalan.ntfy.base` still work as fallbacks when the corresponding `hopline.*` property is unset, logging a deprecation warning once per launch.
+
+## Voice chat
+
+- **Simple Voice Chat** (`voicechat`) uses the game's port number in a world opened to LAN.
+- **Plasmo Voice** (`plasmovoice`) uses the port configured in `config/plasmovoice/config.toml` under section `[host]`, key `port`. A value of `0` or a missing key uses the game's port.
+- If both mods end up on the same UDP port, only Simple Voice Chat is carried and a warning is logged.
 
 ## Local files created by Hopline
 

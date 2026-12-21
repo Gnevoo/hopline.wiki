@@ -36,6 +36,7 @@ Mods can build on the following packages documented in [PUBLIC_API.md](https://g
 | Package | What it provides |
 |---|---|
 | `dev.hopline` | `DevFlags` (system property parsing), `HoplineHooks` (`registerInviteHandledElsewhere`, `openingLanForInvite`), and `HookRegistration`. |
+| `dev.hopline.api.transport` | Transport API v1 (`HoplineTransports`, `HoplineTransport`, `HostedRoute`, `RouteTunnel`, `TransportStatus`, `Text`, `SlowRelayContext`, `RouteAdvice`) and voice integration (`HoplineVoice`, `VoiceEndpoint`). |
 | `dev.hopline.invite` | `InviteScheme` and `InviteSchemes`: register custom invite prefixes that integrate automatically with vanilla server screens (masking, paste cleanup, naming, server-list pinging, and joining). |
 | `dev.hopline.client` | `HoplineClient` (`openNextTick`, `lastDisconnectReasonKey`) and `InviteFields` (masked invite fields, server-list helpers, join/ping routing). |
 | `dev.hopline.client.settings` | `SettingsPage`, `SettingsPages`, and `HoplineSettings`: add custom mod settings pages to Hopline's settings screen. |
@@ -48,6 +49,16 @@ Mods can build on the following packages documented in [PUBLIC_API.md](https://g
 | `dev.hopline.skins` | `SkinService` and `SkinSettings` for per-world automatic and command-driven skins. |
 | `dev.hopline.update` | `UpdateChecker`: register a GitHub repository and Modrinth slug to share Hopline's daily cached update check and in-screen update notice. |
 | `dev.hopline.compat` & `dev.hopline.util` | Cross-version Minecraft UI/server helpers, `WireCompat`, `Blake3`, `Hashing`, `Json`, JSON field helpers, and `Loopback`. |
+
+## Writing an add-on route
+
+Add-on mods can register extra routes alongside Hopline's built-in transports (`lan`, `tailscale`, `upnp`, `p2p`) using the Transport API v1 documented in [PUBLIC_API.md](https://github.com/Gnevoo/hopline/blob/main/PUBLIC_API.md):
+
+1. Register a `HoplineTransport` with `HoplineTransports.register(...)` during mod initialization. Its join attempt runs alongside Hopline's P2P attempt.
+2. Close the returned `HookRegistration` on shutdown.
+3. Carry voice chat traffic for Simple Voice Chat and Plasmo Voice using `HoplineVoice` (`hostEndpoints(gamePort)`, `installedLocally(mod)`, and `reportGuestBridge(mod, port, active)`).
+
+Guests keep a transport type from an invite only if it is built in or registered by an installed add-on. Add-on routes can also implement `slowRelayAdvice` to suggest themselves once per session when a connection runs over a slow relay.
 
 ## Hook guidelines
 
