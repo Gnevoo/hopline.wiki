@@ -4,15 +4,15 @@ Hopline works on the client side with Minecraft's vanilla integrated server. Bot
 
 ## Supported versions and loaders
 
-| Minecraft | Fabric | NeoForge | Java |
-|---|---|---|---|
-| 1.20.1 *(1.20–1.20.1)* | Yes | — | Java 17 |
-| 1.21.1 *(1.21–1.21.1)* | Yes | Yes | Java 21 |
-| 1.21.11 | Yes | Yes | Java 21 |
-| 26.1.2 | Yes | Yes | Java 25 |
-| 26.2 | Yes | Yes | Java 25 |
-| 26.3 | Yes | Yes | Java 25 |
-| 26.4.1 | Yes | — | Java 25 |
+| Minecraft | Fabric | NeoForge | Forge | Java |
+|---|---|---|---|---|
+| 1.20.1 *(1.20–1.20.1)* | Yes | — | Yes | Java 17 |
+| 1.21.1 *(1.21–1.21.1)* | Yes | Yes | — | Java 21 |
+| 1.21.11 | Yes | Yes | — | Java 21 |
+| 26.1.2 | Yes | Yes | — | Java 25 |
+| 26.2 | Yes | Yes | — | Java 25 |
+| 26.3 | Yes | Yes | — | Java 25 |
+| 26.4.1 | Yes | — | — | Java 25 |
 
 *(Your Minecraft launcher usually provides the required Java runtime automatically.)*
 
@@ -20,10 +20,11 @@ Hopline works on the client side with Minecraft's vanilla integrated server. Bot
 
 - **Fabric:** [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
 - **NeoForge:** [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge).
+- **Forge (1.20.1):** [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) 4.13.0 or newer.
 
 ## 1. Install Hopline
 
-1. Install **Fabric** or **NeoForge** for one of the supported Minecraft versions above.
+1. Install **Fabric**, **NeoForge**, or **Forge** (1.20.1 only) for one of the supported Minecraft versions above.
 2. Download the matching dependencies for your loader and Minecraft version and put them in your Minecraft `mods` folder.
 3. Download Hopline from [Modrinth](https://modrinth.com/mod/hopline), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hopline), or [GitHub Releases](https://github.com/Gnevoo/hopline/releases) and place the `.jar` in your `mods` folder.
 

@@ -1,6 +1,6 @@
 # Hopline
 
-**Hopline** is a client-side Minecraft connection mod for **Fabric** and **NeoForge** (Minecraft Java Edition 1.20.1 to 26.4.1) that lets you play your singleplayer world with friends using a single invite code. There are no accounts to create, no port forwarding to configure, and no server to rent.
+**Hopline** is a client-side Minecraft connection mod for **Fabric**, **NeoForge**, and **Forge** (1.20.1 only) (Minecraft Java Edition 1.20.1 to 26.4.1) that lets you play your singleplayer world with friends using a single invite code. There are no accounts to create, no port forwarding to configure, and no server to rent.
 
 When you open your world and click **Invite friends**, Hopline generates an invite code starting with `hop1:` and automatically picks the fastest route for your friends to connect — same LAN, UPnP port mapping, direct peer-to-peer with UDP hole punching, or an end-to-end encrypted relay fallback.
 

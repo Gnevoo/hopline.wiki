@@ -12,7 +12,7 @@ The complete list of supported public classes and functions is maintained in [PU
 
 ## Building and Maven artifacts
 
-Hopline uses **Stonecutter** with **Fabric Loom** (`loom-back-compat`) and **NeoForge ModDevGradle** to build all Minecraft version and loader targets from a single source tree.
+Hopline uses **Stonecutter** with **Fabric Loom** (`loom-back-compat`), **NeoForge ModDevGradle**, and ModDevGradle Legacy for Forge 1.20.1 to build all Minecraft version and loader targets from a single source tree.
 
 - **Build all versions (requires JDK 25 for Gradle):** `./gradlew build`
 - **Build one version/loader combo:** `./gradlew :1.21.1-fabric:build`

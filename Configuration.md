@@ -27,6 +27,10 @@ Shown while you are hosting a singleplayer world shared directly by Hopline. Sav
 
 *(The `settings.json` file also contains `passwordsEnabled`, which defaults to `false` in standalone Hopline; player passwords are enabled from PermaLAN's world settings UI.)*
 
+### On Forge 1.20.1
+
+Forge 1.20.1 has no configuration phase, so the password check happens right after the guest joins the world. Until they answer, the guest is frozen (cannot move, interact, chat or use commands) and cannot be hurt, and is kicked after 60 seconds without an answer. The password screen opens once the world has loaded.
+
 ## JVM system properties
 
 Add these to your Minecraft launcher's JVM arguments (`-Dname=value`). None is required for normal play; Hopline logs when a transport or network override takes effect.

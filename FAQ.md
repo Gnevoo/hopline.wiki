@@ -4,7 +4,7 @@
 Yes. Every player who hosts or joins via a `hop1:` invite needs Hopline (plus its Kotlin/Fabric API dependencies and any gameplay mods the world uses). Hopline is client-side only and runs on Minecraft's integrated server — no dedicated server is required.
 
 ### Can Fabric and NeoForge players play together?
-Yes, as long as everyone is on the same Minecraft version and any other installed mods are compatible across both loaders. Hopline's `hop1:` invites and network protocols are identical on Fabric and NeoForge.
+Yes, as long as everyone is on the same Minecraft version and any other installed mods are compatible across both loaders. Forge 1.20.1 players can play with Fabric 1.20.1 players too, under the same rule. Hopline's `hop1:` invites and network protocols are identical on Fabric, NeoForge, and Forge.
 
 ### Do I need an account or router port forwarding?
 No. Hopline requires no account and no manual port forwarding. It tries LAN and UPnP automatically, then falls back to direct P2P hole punching and encrypted relays.
