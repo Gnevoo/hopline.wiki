@@ -1,8 +1,6 @@
 # Voice Chat
 
-## Status in 1.1.0
-
-Hopline 1.1.0 supports both **Simple Voice Chat** (`voicechat`) and **Plasmo Voice** (`plasmovoice`) across every route:
+Since **1.1.0**, Hopline supports both **Simple Voice Chat** (`voicechat`) and **Plasmo Voice** (`plasmovoice`) across every route:
 
 - **Same network (LAN):** works directly.
 - **Tailscale:** works directly over the Tailscale network (the voice client dials the same host address the game joined). The host's firewall must allow the UDP port.
@@ -11,11 +9,10 @@ Hopline 1.1.0 supports both **Simple Voice Chat** (`voicechat`) and **Plasmo Voi
 - **Add-on routes (e.g. Hopline Steam):** carry voice through `dev.hopline.api.transport.HoplineVoice` (`hostEndpoints(gamePort)`, `installedLocally(mod)`, `reportGuestBridge(mod, port, active)`).
 - **World status screen:** the host's **World status** screen shows a **Voice** row listing the active voice mods and UDP ports.
 
-> **Note:** In-game verification for both voice mods on every route is in progress during the 1.1.0 dev builds.
-
 ## Requirements
 
-- Both voice mods must be installed on both the host and the guest.
+- The host and every guest who wants to talk need the **same voice mod** (Simple Voice Chat or Plasmo Voice). Guests without it can still play.
+- Hopline 1.1.0 or newer on both sides. There is no extra port to open by hand.
 - **Simple Voice Chat port:** uses the game's port number in a world opened to LAN.
 - **Plasmo Voice port:** read from `config/plasmovoice/config.toml`, section `[host]`, key `port` (`0` or missing means the game's port).
 

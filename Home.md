@@ -12,10 +12,10 @@ Hopline is designed for playing with **trusted friends**:
 - **The world is only reachable while the host is playing.** Closing the world stops hosting immediately.
 - **It is not designed to hide your IP address.** Direct routes and direct P2P hole punching connect players directly to each other, so peers can see each other's IP addresses. If you want to run a public server or play with people you do not trust, rent a dedicated server instead. See [Security and Privacy](Security-and-Privacy).
 
-## Relation to PermaLAN and planned transports
+## Related mods
 
 - **[PermaLAN](https://github.com/Gnevoo/permalan)** builds on Hopline to make worlds permanent: the world is stored in the players' own cloud and hosted by whoever is online, with automatic handoff when the host leaves. PermaLAN 1.3.0+ requires Hopline as a separate mod (similar to the Kotlin language adapter), so PermaLAN players install both. Use Hopline on its own when you only want to play together while the host is online.
-- **Steam transport (planned):** The project roadmap includes a future Steam transport alongside the existing routes (with voice chat support once that transport exists).
+- **[Hopline Steam](https://github.com/Gnevoo/hopline-steam)** is an optional add-on that adds a route through Steam's network (voice chat included) for when no direct path opens. See the [Hopline Steam wiki](https://github.com/Gnevoo/hopline-steam/wiki).
 
 ## Wiki pages
 
@@ -26,7 +26,7 @@ Hopline is designed for playing with **trusted friends**:
 | [Invites](Invites) | What `hop1:` invites contain, validity, regeneration, and server-list status |
 | [Relays](Relays) | Built-in relays, latency selection, access tokens, and hosting your own relay |
 | [Skins](Skins) | Automatic premium skins, `/skin` commands, and non-premium player support |
-| [Voice Chat](Voice-Chat) | Simple Voice Chat status in 1.0.0 and 1.1.0 voice plans |
+| [Voice Chat](Voice-Chat) | Simple Voice Chat and Plasmo Voice: supported routes, requirements and troubleshooting |
 | [Configuration](Configuration) | In-game settings, JVM system properties, and local files |
 | [For Developers](For-Developers) | Maven artifacts, semantic versioning, and the public API |
 | [Security and Privacy](Security-and-Privacy) | Visibility, trust model, log masking, and third-party services |
