@@ -9,21 +9,22 @@ Since **1.1.0**, Hopline supports both **Simple Voice Chat** (`voicechat`) and *
 - **Add-on routes (e.g. Hopline Steam):** carry voice through `dev.hopline.api.transport.HoplineVoice` (`hostEndpoints(gamePort)`, `installedLocally(mod)`, `reportGuestBridge(mod, port, active)`).
 - **World status screen:** the host's **World status** screen shows a **Voice** row listing the active voice mods and UDP ports.
 
-> **Note:** voice is covered by automated tests, and with 1.1.2 Simple Voice Chat was checked to connect in game over P2P and LAN. Relay, UPnP and Tailscale are still to be tested with two players. If something does not sound right, please [report it](https://github.com/Gnevoo/hopline/issues).
+> **Note:** voice is covered by automated tests, and both voice mods were checked to connect in game over P2P (Simple Voice Chat also over LAN). Relay, UPnP, Tailscale and Hopline Steam are still to be tested with two players. If something does not sound right, please [report it](https://github.com/Gnevoo/hopline/issues).
 
 ## Requirements
 
 - The host and every guest who wants to talk need the **same voice mod** (Simple Voice Chat or Plasmo Voice). Guests without it can still play.
-- Hopline 1.1.0 or newer on both sides (1.1.2 recommended). There is no extra port to open by hand.
-- **Simple Voice Chat port:** uses the game's port number in a world opened to LAN.
-- **Plasmo Voice port:** read from `config/plasmovoice/config.toml`, section `[host]`, key `port` (`0` or missing means the game's port).
+- Hopline 1.1.0 or newer on both sides (1.1.3 recommended). There is no extra port to open by hand.
+- **Simple Voice Chat port:** uses the game's port number in a world opened to LAN, or a free one if another mod holds it (since 1.1.2).
+- **Plasmo Voice port:** read from `config/plasmovoice/config.toml`, section `[host]`, key `port` (`0` or missing means the game's port, or a free one if another mod holds it, since 1.1.3). A port you set there is never changed.
 
 ## Troubleshooting
 
-- **Create Aeronautics / Sable:** Sable takes the UDP port that Simple Voice Chat wants on the host, so guests could not connect to voice (crossed-out icon next to the name). Fixed in **1.1.2**: whoever opens the world has to update, and needs Simple Voice Chat 2.6.13 or newer. With Hopline Steam, or with an older version, set `disable_udp_pipeline = true` in the host's `config/sable-common.toml` and restart the game (moving structures may look a bit less smooth).
+- **Create Aeronautics / Sable:** Sable takes the UDP port that voice chat wants on the host, so guests could not connect to voice (crossed-out icon next to the name). Fixed for Simple Voice Chat in **1.1.2**, and for Plasmo Voice and Hopline Steam in **1.1.3**. Whoever opens the world has to update; Simple Voice Chat must be 2.6.13 or newer. With an older version, set `disable_udp_pipeline = true` in the host's `config/sable-common.toml` and restart the game (moving structures may look a bit less smooth).
 - **Port busy on the guest** (Plasmo Voice, or Hopline before 1.1.2): if the local UDP port on `127.0.0.1` is already in use, voice for that mod is skipped (a warning is logged) and the game connection is unaffected.
 - **Router refused UPnP mapping:** if the router rejects the mapping or the external UDP port is already taken, Hopline skips the UPnP mapping for that port.
-- **Both mods on one port:** if Simple Voice Chat and Plasmo Voice end up configured on the same UDP port, only Simple Voice Chat is carried and a warning is logged.
+- **Host without Plasmo Voice:** before 1.1.3, a host whose world opened right after joining it could stay without voice until they ran `/vrc`.
+- **Both mods on one port:** since 1.1.3 each mod gets its own port. Before that, or if both configs name the same port: if Simple Voice Chat and Plasmo Voice end up configured on the same UDP port, only Simple Voice Chat is carried and a warning is logged.
 - **Firewall on Tailscale:** allow the voice mod's UDP port through the host's firewall so the guest's voice client can reach it over Tailscale.
 
 ## 1.0.x
