@@ -7,6 +7,7 @@
 - [Relays](Relays)
 - [Skins](Skins)
 - [Voice Chat](Voice-Chat)
+- [Comparison](Comparison)
 - [Configuration](Configuration)
 - [For Developers](For-Developers)
 - [Security and Privacy](Security-and-Privacy)

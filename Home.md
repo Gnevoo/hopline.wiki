@@ -27,6 +27,7 @@ Hopline is designed for playing with **trusted friends**:
 | [Relays](Relays) | Built-in relays, latency selection, access tokens, and hosting your own relay |
 | [Skins](Skins) | Automatic premium skins, `/skin` commands, and non-premium player support |
 | [Voice Chat](Voice-Chat) | Simple Voice Chat and Plasmo Voice: supported routes, requirements and troubleshooting |
+| [Comparison](Comparison) | Hopline next to e4mc, Essential, World Host, e4all and LAN World Plug-n-Play |
 | [Configuration](Configuration) | In-game settings, JVM system properties, and local files |
 | [For Developers](For-Developers) | Maven artifacts, semantic versioning, and the public API |
 | [Security and Privacy](Security-and-Privacy) | Visibility, trust model, log masking, and third-party services |
