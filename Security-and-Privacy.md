@@ -22,7 +22,7 @@ Hopline is built for playing with **trusted friends**:
 ## Encryption
 
 - **Signaling and server-list presence:** P2P join requests, failure reports, and server-list online probes sent via relays or `ntfy.sh` are encrypted with **AES-256-GCM** using a key derived from the world's room UUID and the host's X25519 public key.
-- **P2P and relayed session traffic:** all game TCP streams (over KCP) and Simple Voice Chat UDP datagrams traversing direct P2P or a relay are encrypted end-to-end with **ChaCha20-Poly1305** AEAD (`SecureChannel`), using directional session keys derived from an **X25519** static + ephemeral handshake and **HKDF-SHA256**, with a 1024-packet replay protection window.
+- **P2P and relayed session traffic:** all game TCP streams (over KCP) and voice chat UDP datagrams (Simple Voice Chat, Plasmo Voice) traversing direct P2P or a relay are encrypted end-to-end with **ChaCha20-Poly1305** AEAD (`SecureChannel`), using directional session keys derived from an **X25519** static + ephemeral handshake and **HKDF-SHA256**, with a 1024-packet replay protection window.
 - **Direct TCP routes (`lan`, `tailscale`, `upnp`):** connect directly with vanilla Minecraft's TCP protocol (encrypted by Minecraft in online mode; unencrypted in offline mode).
 
 ## Log and UI privacy

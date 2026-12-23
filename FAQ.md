@@ -28,7 +28,7 @@ Hopline masks everything after `hop1:` by default so you do not accidentally lea
 Run `/ping` or `/ping all` in chat (or check the host's **World status** screen). If the player's route shows **P2P via relay**, a strict firewall or symmetric NAT prevented direct P2P and traffic is traveling through a relay. Hopline periodically retries direct hole punching every 60 seconds and upgrades automatically if a direct path opens.
 
 ### Does voice chat work?
-Yes, since 1.1.0: **Simple Voice Chat** and **Plasmo Voice** work across every route, with no extra port to open. The host and everyone who wants to talk need the same voice mod. See [Voice Chat](Voice-Chat).
+Since 1.1.0, **Simple Voice Chat** and **Plasmo Voice** are supported across every route, with no extra port to open. The host and everyone who wants to talk need the same voice mod. See [Voice Chat](Voice-Chat).
 
 ### Can I host my own relay?
 Yes. Any server running the `iroh-relay` protocol works. Pass `-Dhopline.relays=<url>` (and `-Dhopline.relay.token=<token>` if your relay requires authentication) in your launcher's JVM arguments. See [Relays](Relays).

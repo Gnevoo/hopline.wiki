@@ -9,6 +9,8 @@ Since **1.1.0**, Hopline supports both **Simple Voice Chat** (`voicechat`) and *
 - **Add-on routes (e.g. Hopline Steam):** carry voice through `dev.hopline.api.transport.HoplineVoice` (`hostEndpoints(gamePort)`, `installedLocally(mod)`, `reportGuestBridge(mod, port, active)`).
 - **World status screen:** the host's **World status** screen shows a **Voice** row listing the active voice mods and UDP ports.
 
+> **Note:** voice is covered by automated tests; two-player tests in game are still pending on each route. If something does not sound right, please [report it](https://github.com/Gnevoo/hopline/issues).
+
 ## Requirements
 
 - The host and every guest who wants to talk need the **same voice mod** (Simple Voice Chat or Plasmo Voice). Guests without it can still play.
