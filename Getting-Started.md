@@ -12,7 +12,7 @@ Hopline works on the client side with Minecraft's vanilla integrated server. Bot
 | 26.1.2 | Yes | Yes | — | Java 25 |
 | 26.2 | Yes | Yes | — | Java 25 |
 | 26.3 | Yes | Yes | — | Java 25 |
-| 26.4.1 | Yes | — | — | Java 25 |
+| 26.4.1 | Yes | Yes (NeoForge beta) | — | Java 25 |
 
 *(Your Minecraft launcher usually provides the required Java runtime automatically.)*
 
